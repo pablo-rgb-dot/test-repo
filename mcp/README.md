@@ -53,7 +53,7 @@ Jeśli `node` jest w PATH (zwykła instalacja), wystarczy `"command": "node"`.
 
 ## Dane i aplikacja w przeglądarce
 
-Serwer zapisuje dane w `%USERPROFILE%samasz-competitor-analysis.json` (inny plik: zmienna `SAMASZ_DATA`). Plik powstaje przy pierwszym uruchomieniu z `seed.json` i ma ten sam format co eksport z aplikacji.
+Serwer zapisuje dane w `%USERPROFILE%\samasz-competitor-analysis.json` (inny plik: zmienna `SAMASZ_DATA`). Plik powstaje przy pierwszym uruchomieniu z `seed.json` i ma ten sam format co eksport z aplikacji.
 
 Razem z serwerem MCP startuje **lokalny serwer WWW**, który serwuje aplikację i ten sam plik danych:
 
