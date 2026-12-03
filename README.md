@@ -23,3 +23,7 @@ Dane zapisują się lokalnie w `localStorage` przeglądarki.
 Kolory zgodne z Księgą Znaku SaMASZ 2019–2020: zielony `#498F39`, pomarańczowy `#EE7203`, grafit `#525355`.
 Czcionka: Roboto Condensed (krój dodatkowy marki – krój główny RBN nie jest dostępny w sieci).
 W aplikacji nie użyto logo SaMASZ.
+
+## Serwer MCP (połączenie z Claude)
+
+W katalogu [`mcp/`](mcp/) jest serwer MCP w Node.js, dzięki któremu Claude może czytać i zmieniać analizę (ranking, oceny, wagi, SWOT). Instrukcja: [mcp/README.md](mcp/README.md).

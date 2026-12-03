@@ -1,0 +1,186 @@
+{
+  "criteria": [
+    {
+      "id": "price",
+      "name": "Cena / wartość",
+      "weight": 3
+    },
+    {
+      "id": "quality",
+      "name": "Jakość i trwałość",
+      "weight": 5
+    },
+    {
+      "id": "dealers",
+      "name": "Sieć dealerska i serwis",
+      "weight": 4
+    },
+    {
+      "id": "innov",
+      "name": "Innowacyjność",
+      "weight": 3
+    },
+    {
+      "id": "range",
+      "name": "Szerokość oferty",
+      "weight": 3
+    },
+    {
+      "id": "brand",
+      "name": "Rozpoznawalność marki",
+      "weight": 2
+    }
+  ],
+  "competitors": [
+    {
+      "id": "samasz",
+      "name": "SaMASZ",
+      "country": "Polska",
+      "segment": "Kosiarki, technika komunalna i zimowa",
+      "me": true,
+      "scores": {
+        "price": 4,
+        "quality": 4,
+        "dealers": 4,
+        "innov": 4,
+        "range": 4,
+        "brand": 3
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": "Polski producent z Zabłudowa; mocna pozycja w kosiarkach i technice komunalnej/zimowej."
+    },
+    {
+      "id": "pottinger",
+      "name": "Pöttinger",
+      "country": "Austria",
+      "segment": "Maszyny do zielonki",
+      "me": false,
+      "scores": {
+        "price": 2,
+        "quality": 5,
+        "dealers": 5,
+        "innov": 5,
+        "range": 4,
+        "brand": 5
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": ""
+    },
+    {
+      "id": "krone",
+      "name": "Krone",
+      "country": "Niemcy",
+      "segment": "Maszyny do zielonki i zbiorów",
+      "me": false,
+      "scores": {
+        "price": 2,
+        "quality": 5,
+        "dealers": 5,
+        "innov": 5,
+        "range": 5,
+        "brand": 5
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": ""
+    },
+    {
+      "id": "kuhn",
+      "name": "Kuhn",
+      "country": "Francja",
+      "segment": "Maszyny rolnicze, zielonka",
+      "me": false,
+      "scores": {
+        "price": 3,
+        "quality": 4,
+        "dealers": 5,
+        "innov": 4,
+        "range": 5,
+        "brand": 5
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": ""
+    },
+    {
+      "id": "fella",
+      "name": "Fella",
+      "country": "Niemcy",
+      "segment": "Kosiarki i maszyny do zielonki",
+      "me": false,
+      "scores": {
+        "price": 3,
+        "quality": 4,
+        "dealers": 4,
+        "innov": 4,
+        "range": 3,
+        "brand": 4
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": ""
+    },
+    {
+      "id": "sipma",
+      "name": "Sipma",
+      "country": "Polska",
+      "segment": "Maszyny rolnicze",
+      "me": false,
+      "scores": {
+        "price": 4,
+        "quality": 3,
+        "dealers": 3,
+        "innov": 3,
+        "range": 4,
+        "brand": 3
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": ""
+    },
+    {
+      "id": "pronar",
+      "name": "Pronar",
+      "country": "Polska",
+      "segment": "Przyczepy, maszyny rolnicze i komunalne",
+      "me": false,
+      "scores": {
+        "price": 4,
+        "quality": 3,
+        "dealers": 4,
+        "innov": 3,
+        "range": 5,
+        "brand": 4
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": ""
+    },
+    {
+      "id": "metalfach",
+      "name": "Metal-Fach",
+      "country": "Polska",
+      "segment": "Maszyny rolnicze i komunalne",
+      "me": false,
+      "scores": {
+        "price": 4,
+        "quality": 3,
+        "dealers": 3,
+        "innov": 3,
+        "range": 4,
+        "brand": 3
+      },
+      "strengths": "",
+      "weaknesses": "",
+      "notes": ""
+    }
+  ],
+  "swot": {
+    "s": "Elastyczność produkcji\nSpecjalizacja w kosiarkach\nSzeroka oferta: rolnictwo + komunalna + zimowa",
+    "w": "Mniejsza skala niż globalni gracze\nNiższa rozpoznawalność poza Europą Środkową",
+    "o": "Rosnący rynek techniki komunalnej\nEksport na nowe rynki\nElektryfikacja i automatyzacja maszyn",
+    "t": "Presja cenowa producentów azjatyckich\nKonsolidacja dużych graczy\nWahania koniunktury w rolnictwie"
+  }
+}

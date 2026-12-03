@@ -1,0 +1,22 @@
+{
+  "name": "samasz-competitor-mcp",
+  "version": "1.0.0",
+  "description": "Serwer MCP do analizy konkurencji SaMASZ",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
