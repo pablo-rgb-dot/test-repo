@@ -2,32 +2,13 @@
 // Serwer MCP (stdio) dla aplikacji „Analiza konkurencji SaMASZ”.
 // Dane trzymane są w pliku JSON w tym samym formacie, co eksport z aplikacji
 // (zakładka Dane → Import JSON / Eksport JSON).
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-
-const here = path.dirname(fileURLToPath(import.meta.url));
-const DATA_FILE = process.env.SAMASZ_DATA || path.join(os.homedir(), "samasz-competitor-analysis.json");
+import { load, save, DATA_FILE } from "./store.js";
+import { startWeb } from "./web.js";
 
 /* ---------- dane ---------- */
-function load() {
-  if (!fs.existsSync(DATA_FILE)) {
-    const seed = JSON.parse(fs.readFileSync(path.join(here, "seed.json"), "utf8"));
-    save(seed);
-    return seed;
-  }
-  return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-}
-function save(d) {
-  fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-  const tmp = DATA_FILE + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(d, null, 2));
-  fs.renameSync(tmp, DATA_FILE);
-}
 const norm = (s) => String(s).trim().toLowerCase();
 const weighted = (d, c) => {
   const tw = d.criteria.reduce((a, k) => a + Number(k.weight || 0), 0) || 1;
@@ -212,3 +193,5 @@ server.registerTool("set_swot", {
 
 await server.connect(new StdioServerTransport());
 console.error(`[samasz-competitor-mcp] gotowy, dane: ${DATA_FILE}`);
+// Dodatkowo serwuj aplikację z tym samym plikiem danych (wyłącz: SAMASZ_WEB=0).
+if (process.env.SAMASZ_WEB !== "0") await startWeb();

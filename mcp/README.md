@@ -51,14 +51,20 @@ claude mcp add samasz-competitor -- "C:\sciezka\do\node.exe" "C:\sciezka\do\test
 
 Jeśli `node` jest w PATH (zwykła instalacja), wystarczy `"command": "node"`.
 
-## Dane
+## Dane i aplikacja w przeglądarce
 
-Domyślnie serwer zapisuje dane w `%USERPROFILE%\samasz-competitor-analysis.json`. Inny plik ustawisz zmienną środowiskową `SAMASZ_DATA` (w Claude Desktop: klucz `"env": { "SAMASZ_DATA": "..." }` obok `args`).
-Plik powstaje przy pierwszym uruchomieniu z danych startowych (`seed.json`).
+Serwer zapisuje dane w `%USERPROFILE%samasz-competitor-analysis.json` (inny plik: zmienna `SAMASZ_DATA`). Plik powstaje przy pierwszym uruchomieniu z `seed.json` i ma ten sam format co eksport z aplikacji.
 
-**Aplikacja webowa i serwer MCP mają osobne dane.** Aplikacja trzyma je w przeglądarce, serwer w pliku. Plik ma ten sam format co eksport z aplikacji, więc:
+Razem z serwerem MCP startuje **lokalny serwer WWW**, który serwuje aplikację i ten sam plik danych:
 
-- zmiany z Claude → w aplikacji: zakładka **Dane → Import JSON**, wskaż plik z `SAMASZ_DATA`;
-- zmiany z aplikacji → do Claude: **Dane → Eksport JSON** i zapisz plik w miejscu `SAMASZ_DATA`.
+- adres: **http://localhost:3737** (inny port: `SAMASZ_PORT`; wyłączenie: `SAMASZ_WEB=0`),
+- zmiana zrobiona przez Claude pojawia się w aplikacji w ciągu kilku sekund, a zmiana w aplikacji trafia do pliku, który widzi Claude,
+- u góry strony widać status: „Połączono z plikiem danych”.
+
+Serwer WWW działa, dopóki działa serwer MCP (czyli Claude Desktop). Bez Claude uruchom go samodzielnie: `npm run web`.
+
+Bezpieczeństwo: nasłuchuje tylko na `127.0.0.1`, odrzuca obce nagłówki `Host` i `Origin` (ochrona przed atakami z innych stron), serwuje wyłącznie `index.html`, `app.js` i `style.css`.
+
+Aplikacja otwarta bezpośrednio z dysku lub z GitHub Pages dalej działa, ale trzyma dane tylko w przeglądarce (Dane → Import/Eksport JSON).
 
 > Oceny startowe są przykładowe i robocze, nie pochodzą z badania rynku.

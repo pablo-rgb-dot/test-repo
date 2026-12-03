@@ -16,7 +16,7 @@ Prosta aplikacja webowa (HTML + CSS + JS, bez zależności i bez budowania) do a
 
 Otwórz `index.html` w przeglądarce albo wystaw katalog przez GitHub Pages (Settings → Pages → branch `main`, folder `/`).
 
-Dane zapisują się lokalnie w `localStorage` przeglądarki.
+Dane zapisują się lokalnie w `localStorage` przeglądarki. Uruchomiona przez serwer MCP lub `npm run web` (http://localhost:3737) aplikacja współdzieli dane z Claude.
 
 ## Identyfikacja wizualna
 

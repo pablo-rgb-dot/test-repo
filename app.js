@@ -47,7 +47,49 @@ function load() {
   try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch (e) {}
   return seed();
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+/* ---------- zapis i synchronizacja ----------
+   Otwarta z dysku lub z GitHub Pages aplikacja trzyma dane w przeglądarce (localStorage).
+   Uruchomiona przez serwer MCP / `npm run web` (http://localhost:3737) dodatkowo
+   czyta i zapisuje wspólny plik danych, więc zmiany z Claude widać tu automatycznie. */
+let serverMode = false, dirty = false, saveTimer = null;
+const isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+function setStatus(mode) {
+  const el = document.getElementById("mode"); if (!el) return;
+  const t = { server: "● Połączono z plikiem danych (współdzielony z Claude)", local: "Dane lokalne w przeglądarce", error: "⚠ Brak połączenia z serwerem — zapis tylko w przeglądarce" }[mode];
+  el.textContent = t; el.className = "mode " + mode;
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  if (!serverMode) return;
+  dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(push, 300);
+}
+async function push() {
+  try {
+    const r = await fetch("/api/data", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state) });
+    if (!r.ok) throw new Error(r.status);
+    dirty = false; setStatus("server");
+  } catch (e) { setStatus("error"); }
+}
+const editing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !a.hasAttribute("data-vis"); };
+async function pull() {
+  if (!isLocalHost || dirty) return;
+  try {
+    const r = await fetch("/api/data", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    serverMode = true; setStatus("server");
+    if (JSON.stringify(d) !== JSON.stringify(state) && !editing()) {
+      state = d; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} render();
+    }
+  } catch (e) { setStatus(serverMode ? "error" : "local"); }
+}
+function startSync() {
+  setStatus("local");
+  if (!isLocalHost) return;
+  pull(); setInterval(pull, 4000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -169,7 +211,9 @@ function data() {
       <label class="btn alt">Import JSON<input type="file" id="imp" accept="application/json" hidden></label>
       <button class="btn danger" id="reset">Przywróć dane startowe</button>
     </div>
-    <p class="muted">Dane są przechowywane wyłącznie w tej przeglądarce (localStorage). Eksportuj JSON, aby zrobić kopię lub przenieść je na inny komputer.</p></div>`;
+    <p class="muted">${serverMode
+      ? "Dane są zapisywane w pliku współdzielonym z serwerem MCP (Claude) i widoczne tutaj po kilku sekundach od zmiany. Eksport JSON służy do kopii zapasowej."
+      : "Dane są przechowywane wyłącznie w tej przeglądarce (localStorage). Aby współdzielić je z Claude, uruchom aplikację przez serwer MCP lub <code>npm run web</code> (http://localhost:3737). Eksportuj JSON, aby zrobić kopię lub przenieść dane."}</p></div>`;
 }
 
 /* ---------- obsługa zdarzeń ---------- */
@@ -236,4 +280,5 @@ const bind = {
 };
 
 $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) { tab = b.dataset.tab; render(); } });
+setTimeout(startSync, 0);
 render();
